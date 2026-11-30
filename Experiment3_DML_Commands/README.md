@@ -47,70 +47,198 @@ SELECT column1, column2 FROM table_name WHERE condition;
 ```
 **Question 1**
 --
--- Paste Question 1 here
+
+```
+How many prescriptions were written for each medication?
+
+Sample tablePrescriptions Table
+
+
+
+For example:
+
+Result
+Medication     TotalPrescriptions
+-------------  ------------------
+Ciprofloxacin  1
+Doxorubicin    1
+Ibuprofen      1
+Levothyroxine  1
+Lisinopril     1
+MMR            1
+Pending        1
+Prenatal vita  1
+Sertraline     1
+Topiramate     1
+```
 
 ```sql
--- Paste your SQL code below for Question 1
+SELECT Medication, COUNT(*) AS TotalPrescriptions
+FROM Prescriptions
+GROUP BY Medication;
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/95e562bd-e487-4849-b356-71a046ffa391" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+```
+What is the most common time slot for appointments for each doctor?
+
+Sample table:Appointments Table
+
+
+
+For example:
+
+Result
+DoctorID    TimeSlot    TotalAppointments
+----------  ----------  -----------------
+3           11:00       3
+1           09:00       2
+9           11:30       2
+6           16:00       1
+7           09:30       1
+8           10:00       1
+```
 
 ```sql
--- Paste your SQL code below for Question 2
+-select DoctorID ,substr( AppointmentDateTime ,12,5) as TimeSlot ,count(AppointmentDateTime) as  TotalAppointments from Appointments
+group by DoctorID
+order by TotalAppointments desc,DoctorID;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8ec6796e-7bb6-42c4-bcf4-d9b9d8d53c23" />
 
 **Question 3**
 ---
--- Paste Question 3 here
+```
+What is the average dosage prescribed for each medication?
+
+Sample tablePrescriptions Table
+
+
+
+For example:
+
+Result
+Medication     AvgDosage
+-------------  ----------
+Ciprofloxacin  500.0
+Doxorubicin    60.0
+Ibuprofen      400.0
+Levothyroxine  50.0
+Lisinopril     10.0
+MMR            0.5
+Pending        0.0
+Prenatal vita  1.0
+Sertraline     50.0
+Topiramate     25.0
+```
 
 ```sql
--- Paste your SQL code below for Question 3
+select Medication,avg(Dosage) as AvgDosage from prescriptions group by Medication;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/4f36bb6c-5fc7-40a8-9926-5a75174e6298" />
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+```
+Write a SQL query to calculate the total number of working hours of all employees
+
+Sample table: employee1
+
+
+ 
+
+For example:
+
+Result
+Total working hours
+-------------------
+111
+
+```
 
 ```sql
--- Paste your SQL code below for Question 4
+SELECT SUM(workhour) AS "Total working hours"
+FROM employee1;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="1242" height="390" alt="image" src="https://github.com/user-attachments/assets/49ef99e1-4217-4432-8f5c-f229216852d0" />
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+```
+Write a SQL query to find the maximum purchase amount.
+
+Sample table: orders
+
+ord_no      purch_amt   ord_date    customer_id  salesman_id
+
+----------  ----------  ----------  -----------  -----------
+
+70001       150.5       2012-10-05  3005         5002
+
+70009       270.65      2012-09-10  3001         5005
+
+70002       65.26       2012-10-05  3002         5001
+
+ 
+
+For example:
+
+Result
+MAXIMUM
+----------
+5760.0
+
+```
 
 ```sql
--- Paste your SQL code below for Question 5
+SELECT MAX(purch_amt) AS MAXIMUM
+FROM orders;
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="627" height="317" alt="image" src="https://github.com/user-attachments/assets/84ff9c43-128c-413c-a66a-d20105044216" />
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+```
+Write a SQL query to find the total income of employees aged 40 or above.
 
-```sql
--- Paste your SQL code below for Question 6
+Table: employee
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+age         INTEGER
+city        TEXT
+income      INTEGER
+For example:
+
+Result
+total_income
+------------
+1800000
+
+
 ```
 
 **Output:**
@@ -119,51 +247,135 @@ SELECT column1, column2 FROM table_name WHERE condition;
 
 **Question 7**
 ---
--- Paste Question 7 here
+```
+Write a SQL query to calculate total purchase amount of all orders. Return total purchase amount.
 
-```sql
--- Paste your SQL code below for Question 7
+Sample table: orders
+
+ord_no      purch_amt   ord_date    customer_id  salesman_id
+
+----------  ----------  ----------  -----------  -----------
+
+70001       150.5       2012-10-05  3005         5002
+
+70009       270.65      2012-09-10  3001         5005
+
+70002       65.26       2012-10-05  3002         5001
+
+For example:
+
+Result
+TOTAL
+----------
+17541.18
+
+```
+
+```
+SELECT SUM(purch_amt) AS TOTAL
+FROM orders;
+
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="740" height="326" alt="image" src="https://github.com/user-attachments/assets/30dec2fb-d63d-426e-b926-60edc7442612" />
+
 
 **Question 8**
 ---
--- Paste Question 8 here
 
-```sql
--- Paste your SQL code below for Question 8
+```
+Write a SQL query to identify the cities (addresses) where the average salary is greater than Rs. 5000, as per the "customer1" table.
+
+Sample table: customer1
+
+
+
+For example:
+
+Result
+address     AVG(salary)
+----------  -----------
+Bhopal      8500.0
+Indore      10000.0
+Mumbai      6500.0
+```
+
+```
+SELECT address,AVG(salary)
+FROM customer1
+GROUP BY address
+HAVING AVG(salary)>5000;
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="1217" height="492" alt="image" src="https://github.com/user-attachments/assets/e371d3f0-1f67-4eff-a371-e97774049ac5" />
+
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+```
+Write the SQL query that accomplishes the grouping of data by age, calculates the maximum income for each age group, and includes only those age groups where the maximum income is greater than 2,000,000.
 
-```sql
--- Paste your SQL code below for Question 9
+Sample table: employee
+
+
+
+For example:
+
+Result
+age         MAX(income)
+----------  -----------
+35          5000000
+
+```
+
+```
+SELECT age,MAX(income)
+FROM employee
+GROUP BY age
+HAVING MAX(income)>2000000;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="1317" height="436" alt="image" src="https://github.com/user-attachments/assets/b8e6f0b1-8b40-44da-818c-73bffc2e38fd" />
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+```
+Write the SQL query that accomplishes the grouping of data by addresses, calculates the sum of salaries for each address, and excludes addresses where the total salary sum is not greater than 2000.
 
-```sql
--- Paste your SQL code below for Question 10
+Sample table: customer1
+
+
+
+For example:
+
+Result
+address     SUM(salary)
+----------  -----------
+Bhopal      8500
+Hyderabad   4500
+Indore      10000
+Mumbai      6500
+```
+
+```
+select address,SUM(salary)
+from customer1
+group by address
+having SUM(salary)>2000;
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="895" height="565" alt="image" src="https://github.com/user-attachments/assets/b3adce71-0b86-4b77-b84f-0418a1da95d4" />
+
 
 ## RESULT
 Thus, the SQL queries to implement DML commands have been executed successfully.
